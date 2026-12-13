@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning</title>
+  <meta name="description" content="AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning — Huazhong University of Science and Technology (arXiv:2612.16464)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='55%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='26'%3EAW%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Single Clean Centered-Top Guide Bar with EN / 中文 Switch -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">AW</span>
+        <span>AssetWeave</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top" data-i18n="nav.showcase">Showcase</a>
+        <a href="#overview" data-i18n="nav.architecture">Overview</a>
+        <a href="#assetweave" data-i18n="nav.assetweave">AssetWeave</a>
+        <a href="#interactive" data-i18n="nav.interactive">Interactive</a>
+        <a href="#tacforge" data-i18n="nav.tacforge">TacForge</a>
+        <a href="#weavelab" data-i18n="nav.weavelab">WeaveLab</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO: TITLE, AUTHORS, 5 UNIFIED SCENES
+       ========================================================= -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-title">
+          <span class="accent" data-i18n="hero.titleAccent">AssetWeave:</span>
+          <span data-i18n="hero.titleRest">Closing the Asset-to-Data Loop for Contact-Rich Robot Learning</span>
+        </h1>
+
+        <div class="authors-block" aria-label="Authors and Affiliations">
+          <p class="author-list">
+            <span>Zhifei Teng<sup>1</sup></span>,
+            <span>Bo Feng<sup>1</sup></span>,
+            <span>Zong Chen<sup>1</sup></span>,
+            <span>Cheng Jiang<sup>2</sup></span>,
+            <span>Yong Chen<sup>2</sup></span>,
+            <span>Borui Zhang<sup>1</sup></span>,
+            <span>Runchen Wei<sup>1</sup></span>,
+            <span>Min Li<sup>1</sup></span>,
+            <span>Zhouping Yin<sup>1</sup></span>,
+            <span>Yiqun Li<sup>1,*</sup></span>
+          </p>
+          <div class="affiliations-list">
+            <span class="affil-item"><sup>1</sup><span data-i18n="hero.affil1">State Key Laboratory of Intelligent Manufacturing Equipment and Technology, Huazhong University of Science and Technology, Wuhan, China</span></span>
+            <span class="affil-item"><sup>2</sup><span data-i18n="hero.affil2">Geely, China</span></span>
+          </div>
+          <p class="author-note">
+            <sup>*</sup><span data-i18n="hero.corresponding">Corresponding author:</span>
+            <a href="mailto:liyiqun@hust.edu.cn">liyiqun@hust.edu.cn</a>
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2612.16464" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="hero.btnPaper">arXiv Preprint</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Drgon-li/AssetWeave" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span data-i18n="hero.btnGithub">GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Five Unified Flagship Hero Scenes -->
+      <div class="hero-cinema">
+        <div class="cinema-viewport">
+          <video id="heroVideo" class="cinema-video" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+
+        <div class="cinema-footer">
+          <div class="cinema-caption">
+            <div class="cinema-caption-top">
+              <span class="cinema-index" id="heroSceneIndex">01 / 05</span>
+              <span class="cinema-platform" id="heroScenePlatform"></span>
+            </div>
+            <h2 id="heroSceneTitle"></h2>
+            <p id="heroSceneDesc"></p>
+          </div>
+          <div class="cinema-controls">
+            <button id="heroPrevBtn" class="icon-btn" type="button" aria-label="Previous flagship scene">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="heroPlayBtn" class="icon-btn" type="button" aria-label="Pause or play video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button id="heroNextBtn" class="icon-btn" type="button" aria-label="Next flagship scene">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-scene-tabs" id="heroSceneTabs" role="tablist" aria-label="Flagship Scenes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post-Hero Overview: Full-Width Fig. 1 + 3 Horizontal Framework Modules -->
+  <section id="overview" class="section overview-section">
+    <div class="container">
+      <div class="overview-stack">
+        <figure class="fig1-card" id="fig1Card" data-zoom="assets/figures/fig1_loop.webp" data-caption="Fig. 1 — AssetWeave closes the asset-to-data loop across physical asset construction (AssetWeave), multi-fidelity force–tactile sensing (TacForge), and adaptive simulation (WeaveLab).">
+          <div class="fig1-media">
+            <img src="assets/figures/fig1_loop.webp" alt="AssetWeave closed-loop framework diagram" loading="eager" />
+            <span class="zoom-badge" data-i18n="overview.zoomExpand">Click to expand</span>
+          </div>
+          <figcaption class="fig1-caption">
+            <strong data-i18n="overview.fig1Title">Fig. 1 · System Overview.</strong>
+            <span data-i18n="overview.fig1Desc">Physics-first asset construction, multi-fidelity force–tactile simulation, and adaptive experimentation form a single closed data loop.</span>
+          </figcaption>
+        </figure>
+
+        <div class="pillars-horizontal" aria-label="Three Framework Modules">
+          <article class="pillar-card pillar-aw">
+            <div class="pillar-head">
+              <span class="pillar-num">01</span>
+              <div>
+                <span class="pillar-kicker" data-i18n="overview.pillars.0.kicker">Physical Assets &amp; Worlds</span>
+                <h3 data-i18n="overview.pillars.0.title">AssetWeave</h3>
+              </div>
+            </div>
+            <p data-i18n="overview.pillars.0.desc">
+              Physics-first parametric assets spanning rigid tools, coupled mechanisms, cables, textiles, soft bodies, granular media, and liquids.
+            </p>
+            <a class="pillar-link" href="#assetweave" data-i18n="overview.pillars.0.link">Explore AssetWeave &darr;</a>
+          </article>
+
+          <article class="pillar-card pillar-tf">
+            <div class="pillar-head">
+              <span class="pillar-num">02</span>
+              <div>
+                <span class="pillar-kicker" data-i18n="overview.pillars.1.kicker">Force–Tactile Sensing</span>
+                <h3 data-i18n="overview.pillars.1.title">TacForge</h3>
+              </div>
+            </div>
+            <p data-i18n="overview.pillars.1.desc">
+              Decouples contact mechanics from tactile readout—rendering synchronized 6-axis wrist wrench and high-resolution tactile signals across grippers and hands.
+            </p>
+            <div class="pillar-actions">
+              <a class="pillar-link pillar-link-tf" href="#tacforge" data-i18n="overview.pillars.1.link">Explore TacForge &darr;</a>
+              <a class="pillar-ext" href="https://drgon-li.github.io/TacForge/" target="_blank" rel="noopener noreferrer" data-i18n="overview.pillars.1.ext">Project Site &#8599;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-wl">
+            <div class="pillar-head">
+              <span class="pillar-num">03</span>
+              <div>
+                <span class="pillar-kicker" data-i18n="overview.pillars.2.kicker">Adaptive Virtual Lab</span>
+                <h3 data-i18n="overview.pillars.2.title">WeaveLab</h3>
+              </div>
+            </div>
+            <p data-i18n="overview.pillars.2.desc">
+              Couples a privileged physical world model with robot learners so verifiable contact feedback continuously guides the next simulated experiment.
+            </p>
+            <a class="pillar-link pillar-link-wl" href="#weavelab" data-i18n="overview.pillars.2.link">Explore WeaveLab &darr;</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PART 01: ASSETWEAVE — 90-ASSET ZOOM-OUT, SCENE BUILD & 10 ISAAC SIM INTERACTIVE ASSETS
+       ========================================================= -->
+  <section id="assetweave" class="section section-tinted">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="assetweave.kicker">Part 01 · AssetWeave</span>
+        <h2 data-i18n="assetweave.title">Physics-First Asset Library &amp; Scene Construction</h2>
+      </div>
+
+      <!-- Open-Source Asset Generation Pipeline Statement -->
+      <div class="aw-oss-banner">
+        <div class="aw-oss-copy">
+          <span class="aw-oss-pill" data-i18n="assetweave.ossPill">Fully Open-Source Pipeline</span>
+          <p data-i18n="assetweave.ossText">
+            The complete AssetWeave parametric asset-generation pipeline, material synthesis recipes, physics verification suite, and interactive scenes will be fully open-sourced.
+          </p>
+        </div>
+        <a class="aw-oss-link" href="https://github.com/Drgon-li/AssetWeave" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          <span data-i18n="assetweave.ossLink">Open-Source Repo &#8599;</span>
+        </a>
+      </div>
+
+      <!-- Block 1A: 90-Asset Zoom-Out (Left) + Visual Scene Construction Stages (Right) -->
+      <div class="aw-overview-grid">
+        <div class="atlas-column">
+          <figure class="curated-atlas-card" data-zoom="assets/figures/asset_library_90_poster.webp" data-caption="AssetWeave 300+ Asset Studio Wall — Spanning Wet-Lab, Electromechanical Workshop, Culinary, Robotic Hands, and Everyday Objects.">
+            <div class="atlas-video-wrap">
+              <video class="atlas-video" src="assets/videos/asset_library_zoomout.mp4" poster="assets/figures/asset_library_90_poster.webp" autoplay muted loop playsinline preload="metadata"></video>
+              <span class="zoom-badge" data-i18n="assetweave.atlasZoomBadge">Click for 300+ asset wall</span>
+            </div>
+            <figcaption class="atlas-caption">
+              <strong data-i18n="assetweave.atlasCaptionStrong">300+ Photoreal PBR Assets · Multi-Domain Physical Library.</strong>
+              <span data-i18n="assetweave.atlasCaptionRest">Spanning wet-lab instruments, electromechanical mechanisms, textiles, soft bodies, granular media, fluids, robots, and hands—built for interactive simulation.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="agent-pipeline-column">
+          <div class="pipeline-header">
+            <span class="pipeline-badge" data-i18n="assetweave.pipelineBadge">Case Study · Morrow Coffee Bar</span>
+            <h3 data-i18n="assetweave.pipelineTitle">End-to-End Scene Construction</h3>
+          </div>
+
+          <ol class="scene-stages">
+            <li class="scene-stage">
+              <img src="assets/figures/rua_step1_assets.webp" alt="Step 1: Parametric Objects" loading="eager" data-zoom="assets/figures/rua_step1_assets.webp" data-caption="01 · Asset Synthesis — Task-matched parametric objects generated for robot reach and grasp span." />
+              <div class="stage-info">
+                <span class="stage-tag" data-i18n="assetweave.stages.0.tag">01 · Asset Synthesis</span>
+                <h4 data-i18n="assetweave.stages.0.title">Parametric Objects</h4>
+                <p data-i18n="assetweave.stages.0.desc">Task-matched physical objects generated for robot reach and grasp span.</p>
+              </div>
+            </li>
+
+            <li class="scene-stage">
+              <img src="assets/figures/rua_step2_clay.webp" alt="Step 2: Clay Layout" loading="eager" data-zoom="assets/figures/rua_step2_clay.webp" data-caption="02 · Clay Layout — Countertop layout and collision clearance verified in neutral clay." />
+              <div class="stage-info">
+                <span class="stage-tag" data-i18n="assetweave.stages.1.tag">02 · Clay Layout</span>
+                <h4 data-i18n="assetweave.stages.1.title">Spatial &amp; Clearance Check</h4>
+                <p data-i18n="assetweave.stages.1.desc">Countertop layout and collision clearance verified in neutral clay.</p>
+              </div>
+            </li>
+
+            <li class="scene-stage">
+              <img src="assets/figures/rua_step3_pbr.webp" alt="Step 3: PBR Materials" loading="eager" data-zoom="assets/figures/rua_step3_pbr.webp" data-caption="03 · PBR Materials — Procedural wood grain, metallic tins, ceramic glaze, and surface graphics applied." />
+              <div class="stage-info">
+                <span class="stage-tag" data-i18n="assetweave.stages.2.tag">03 · PBR Materials</span>
+                <h4 data-i18n="assetweave.stages.2.title">Appearance &amp; Textures</h4>
+                <p data-i18n="assetweave.stages.2.desc">Procedural wood grain, metallic tins, ceramic glaze, and surface graphics applied.</p>
+              </div>
+            </li>
+
+            <li class="scene-stage">
+              <img src="assets/figures/rua_step4_scene.webp" alt="Step 4: Scene Release" loading="eager" data-zoom="assets/figures/rua_step4_scene.webp" data-caption="04 · Scene Release — Full lighting, robot mount, and physics verification ready for contact data." />
+              <div class="stage-info">
+                <span class="stage-tag" data-i18n="assetweave.stages.3.tag">04 · Scene Release</span>
+                <h4 data-i18n="assetweave.stages.3.title">Ready for Rollouts</h4>
+                <p data-i18n="assetweave.stages.3.desc">Full lighting, robot mount, and physics verification ready for contact data.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Block 1B: Unified 5 Assets + 5 High-Fidelity Isaac Sim Environments -->
+      <div id="interactive" class="interactive-block">
+        <div class="interactive-head">
+          <span class="section-kicker" data-i18n="assetweave.interKicker">Interactive Simulation · 5 Assets + 5 Environments</span>
+          <h3 data-i18n="assetweave.interTitle">Interactive Asset &amp; Environment Showcase</h3>
+          <p class="interactive-sub" data-i18n="assetweave.interSub">
+            Switch freely between 5 standalone physical assets (including horizontal liquid sloshing) and 5 high-fidelity Isaac Sim environments with synchronized OP3 tactile sensing—drag directly on the viewport.
+          </p>
+        </div>
+
+        <div class="selector-rows">
+          <div class="selector-row">
+            <span class="selector-label label-asset" data-i18n="assetweave.groupAssets">Assets · 5</span>
+            <div class="family-tabs" id="assetTabs" role="tablist" aria-label="Interactive Physical Assets"></div>
+          </div>
+          <div class="selector-row">
+            <span class="selector-label label-env" data-i18n="assetweave.groupEnvs">Environments · 5</span>
+            <div class="family-tabs" id="envTabs" role="tablist" aria-label="Interactive Simulation Environments"></div>
+          </div>
+        </div>
+
+        <div class="workbench" id="workbenchGrid">
+          <!-- Left: Photoreal Isaac Sim RTX / PBR Direct-Manipulation Viewport -->
+          <div class="wb-stage-col" id="wbStageCol">
+            <div class="wb-canvas-wrap" id="wbCanvasWrap" tabindex="0" aria-label="Interactive Isaac Sim physics viewport">
+              <canvas id="wbCanvas" width="840" height="525"></canvas>
+              <div class="wb-top-badges">
+                <span class="wb-code-pill" id="wbCodePill">01</span>
+                <span class="wb-phase-pill" id="wbPhasePill">WELL #1</span>
+              </div>
+              <div class="wb-drag-hint" id="wbDragHint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><polyline points="9 8 5 12 9 16"/><polyline points="15 8 19 12 15 16"/></svg>
+                <span id="wbDragHintText">Drag directly on the simulation</span>
+              </div>
+            </div>
+
+            <div class="wb-action-bar">
+              <div class="wb-toggle-group" id="wbToggles"></div>
+              <button type="button" class="wb-reset-btn" id="wbResetBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span data-i18n="assetweave.resetBtn">Reset State</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live 60 Hz Telemetry & Scrolling Response Curve -->
+          <div class="wb-panel-col" id="wbPanelCol">
+            <div class="wb-asset-meta">
+              <span class="wb-family-label" id="wbFamilyLabel"></span>
+              <h4 id="wbAssetName"></h4>
+            </div>
+
+            <div class="wb-metrics-grid" id="wbMetrics"></div>
+
+            <!-- Live Synchronized Contact / OP3 Tactile Array (shown for the 5 Environment Scenes!) -->
+            <div class="wb-tactile-box" id="wbTactileBox" hidden>
+              <div class="wb-live-head">
+                <span id="wbTactileTitle" data-i18n="assetweave.tactileTitle">OP3 Bilateral Tactile (2 × 80 ch)</span>
+                <span class="live-dot-label"><span class="live-dot"></span><span id="wbTactileBadge">OP3</span></span>
+              </div>
+              <canvas id="wbTactileCanvas" width="380" height="76"></canvas>
+            </div>
+
+            <div class="wb-live-box" id="wbLiveBox">
+              <div class="wb-live-head">
+                <span id="wbCurveTitle">Live Physical Response</span>
+                <span class="live-dot-label"><span class="live-dot"></span><span data-i18n="assetweave.liveBadge">60 Hz Live</span></span>
+              </div>
+              <svg class="wb-svg-chart" id="wbSvgChart" viewBox="0 0 420 124" preserveAspectRatio="none">
+                <line x1="8" y1="62" x2="412" y2="62" stroke="#e2e8f0" stroke-width="1" />
+                <line x1="8" y1="14" x2="412" y2="14" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="8" y1="110" x2="412" y2="110" stroke="#f1f5f9" stroke-width="1" />
+                <polyline id="wbCurveLine" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" points="" />
+                <circle id="wbCurveHead" cx="412" cy="62" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="wb-specs" id="wbSpecs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PART 02: TACFORGE — VIDEO HIGHLIGHTS & DEDICATED PROJECT PORTAL
+       ========================================================= -->
+  <section id="tacforge" class="section tacforge-section">
+    <div class="container">
+      <div class="tf-header-row">
+        <div class="section-header tf-section-header">
+          <span class="section-kicker kicker-warm" data-i18n="tacforge.kicker">Part 02 · TacForge</span>
+          <h2 data-i18n="tacforge.title">Multi-Fidelity Force–Tactile Simulation</h2>
+          <p class="section-lead" data-i18n="tacforge.lead">
+            TacForge decouples contact physics from sensor readout—supporting 3-axis normal &amp; shear arrays, deformable contact imprints, dexterous hands, and optical tactile sensors.
+          </p>
+        </div>
+        <a class="tf-header-cta" href="https://drgon-li.github.io/TacForge/" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="tacforge.headerCta">TacForge Website</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <!-- Four Select TacForge Showcase Videos -->
+      <div class="tf-grid">
+        <article class="tf-card" data-video-zoom="assets/videos/tf_web_yaw.mp4" data-caption="TacForge · Hydroelastic Torsional Reversal — 3-axis normal compression and rotating in-plane shear vectors on an 80-taxel pad.">
+          <div class="tf-media">
+            <video src="assets/videos/tf_web_yaw.mp4" poster="assets/posters/tf_web_yaw.webp" autoplay muted loop playsinline preload="metadata"></video>
+            <span class="zoom-badge" data-i18n="tacforge.expandClip">Expand clip</span>
+          </div>
+          <div class="tf-body">
+            <span class="tf-tag" data-i18n="tacforge.cards.0.tag">01 · 3-Axis Shear</span>
+            <h3 data-i18n="tacforge.cards.0.title">Hydroelastic Torsional Reversal</h3>
+            <p data-i18n="tacforge.cards.0.desc">Normal compression and rotating in-plane shear vectors across an 80-taxel pad.</p>
+          </div>
+        </article>
+
+        <article class="tf-card" data-video-zoom="assets/videos/tf_web_duck.mp4" data-caption="TacForge · Deformable 3-Axis Contact — Continuous CAD-SDF contact imprint and 200 Hz resultant force traces over a soft hollow rubber duck.">
+          <div class="tf-media">
+            <video src="assets/videos/tf_web_duck.mp4" poster="assets/posters/tf_web_duck.webp" autoplay muted loop playsinline preload="metadata"></video>
+            <span class="zoom-badge" data-i18n="tacforge.expandClip">Expand clip</span>
+          </div>
+          <div class="tf-body">
+            <span class="tf-tag" data-i18n="tacforge.cards.1.tag">02 · Deformable Contact</span>
+            <h3 data-i18n="tacforge.cards.1.title">Soft Elastomer Press &amp; Slide</h3>
+            <p data-i18n="tacforge.cards.1.desc">Continuous contact imprint and 200 Hz three-axis force traces over a soft shell.</p>
+          </div>
+        </article>
+
+        <article class="tf-card" data-video-zoom="assets/videos/hw_xhand600.mp4" data-caption="TacForge · XHAND1 Multi-Finger Grasping — Synchronized five-finger tactile distributions across 600 channels.">
+          <div class="tf-media">
+            <video src="assets/videos/hw_xhand600.mp4" poster="assets/posters/hw_xhand600.webp" autoplay muted loop playsinline preload="metadata"></video>
+            <span class="zoom-badge" data-i18n="tacforge.expandClip">Expand clip</span>
+          </div>
+          <div class="tf-body">
+            <span class="tf-tag" data-i18n="tacforge.cards.2.tag">03 · Dexterous Hand</span>
+            <h3 data-i18n="tacforge.cards.2.title">XHAND1 Multi-Finger Grasping</h3>
+            <p data-i18n="tacforge.cards.2.desc">Synchronized five-finger tactile distributions across 600 channels during lifting.</p>
+          </div>
+        </article>
+
+        <article class="tf-card" data-video-zoom="assets/videos/hw_panda_digit.mp4" data-caption="TacForge · Franka Panda Hand + DIGIT — Dual-pad optical RGB tactile imprints paired with geometric penetration maps.">
+          <div class="tf-media">
+            <video src="assets/videos/hw_panda_digit.mp4" poster="assets/posters/hw_panda_digit.webp" autoplay muted loop playsinline preload="metadata"></video>
+            <span class="zoom-badge" data-i18n="tacforge.expandClip">Expand clip</span>
+          </div>
+          <div class="tf-body">
+            <span class="tf-tag" data-i18n="tacforge.cards.3.tag">04 · Optical Tactile</span>
+            <h3 data-i18n="tacforge.cards.3.title">Franka Panda Hand + DIGIT</h3>
+            <p data-i18n="tacforge.cards.3.desc">Dual-pad optical RGB tactile imprints paired with geometric penetration maps.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dedicated TacForge Website Portal Banner -->
+      <div class="tf-portal-card">
+        <div class="tf-portal-copy">
+          <span class="tf-portal-badge" data-i18n="tacforge.portalBadge">Dedicated Project Website</span>
+          <h3 data-i18n="tacforge.portalTitle">Explore the Full Interactive TacForge Site</h3>
+          <p data-i18n="tacforge.portalDesc">
+            Inspect live single-pad 3-axis force &amp; proximity vectors, compare 6 tactile simulation methods side-by-side, and browse 10+ robotic hands and grippers.
+          </p>
+        </div>
+        <div class="tf-portal-actions">
+          <a class="tf-portal-btn" id="tfPortalMainLink" href="https://drgon-li.github.io/TacForge/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="tacforge.portalBtn">Visit drgon-li.github.io/TacForge</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <div class="tf-portal-sublinks">
+            <a href="https://drgon-li.github.io/TacForge/zh.html" target="_blank" rel="noopener noreferrer" data-i18n="tacforge.portalZh">Chinese Version &#8599;</a>
+            <span>&middot;</span>
+            <a href="https://github.com/Drgon-li/TacForge" target="_blank" rel="noopener noreferrer" data-i18n="tacforge.portalGh">GitHub Repository &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PART 03: WEAVELAB — ANIMATED DECOMPOSED FIG. 3 + EXPERIMENTAL RESULTS
+       ========================================================= -->
+  <section id="weavelab" class="section section-tinted weavelab-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker kicker-emerald" data-i18n="weavelab.kicker">Part 03 · WeaveLab</span>
+        <h2 data-i18n="weavelab.title">Adaptive Virtual Laboratory &amp; Experimental Results</h2>
+        <p class="section-lead" data-i18n="weavelab.lead">
+          WeaveLab pairs a privileged Environment World Model (EWM) with an observation-limited Target Learner (TL) to score candidate actions before execution—dynamically balancing teaching and exploration with verifiable force–tactile feedback.
+        </p>
+      </div>
+
+      <!-- Block 3A: Luminous Architectural Network & Dataflow Animation (Clean Editorial Canvas) -->
+      <div class="wl-flow-card" id="wlFlowCard" data-phase="0">
+        <div class="wl-flow-head">
+          <div class="wl-flow-title-group">
+            <span class="wl-flow-eyebrow" data-i18n="weavelab.flowEyebrow">Closed-Loop Network &amp; Dataflow</span>
+            <h3 data-i18n="weavelab.flowTitle">How EWM &amp; Target Learner Interact, Score, and Update</h3>
+          </div>
+          <div class="wl-flow-controls">
+            <div class="wl-phase-pills" role="group" aria-label="Dataflow phases">
+              <button type="button" class="wl-phase-btn active" data-phase="0" data-i18n="weavelab.phases.0">01 · Forward &amp; Gap</button>
+              <button type="button" class="wl-phase-btn" data-phase="1" data-i18n="weavelab.phases.1">02 · Score &amp; Quota</button>
+              <button type="button" class="wl-phase-btn" data-phase="2" data-i18n="weavelab.phases.2">03 · Rollout &amp; Tactile</button>
+              <button type="button" class="wl-phase-btn" data-phase="3" data-i18n="weavelab.phases.3">04 · Backprop Update</button>
+            </div>
+            <div class="wl-flow-aux">
+              <button type="button" class="wl-pill-btn active" id="wlAutoStageBtn" data-i18n="weavelab.autoLoop">Auto</button>
+              <button type="button" class="wl-pill-btn" data-zoom="assets/figures/fig3_weavelab.webp" data-caption="Fig. 3 — WeaveLab dual-model closed-loop adaptive experiment design on an elastic-tether pendulum." data-i18n="weavelab.origFig3">Fig. 3 &#8599;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wl-flow-canvas-wrap">
+          <canvas id="wlFlowCanvas" width="1120" height="412" aria-label="Animated WeaveLab network dataflow and gradient update diagram"></canvas>
+        </div>
+
+        <div class="wl-flow-foot">
+          <div class="wl-phase-caption">
+            <span class="wl-phase-dot" id="wlPhaseDot"></span>
+            <p id="wlPhaseCaption">EWM (with asset params θ) and TL (without θ) run forward rollouts in parallel to estimate prediction gap Gₜ and epistemic uncertainty σₑ.</p>
+          </div>
+          <div class="wl-round-pills" role="group" aria-label="Acquisition rounds">
+            <span class="wl-round-label" data-i18n="weavelab.roundLabel">Round Split</span>
+            <button type="button" class="wl-round-btn active" data-round="0">R1 (2:8)</button>
+            <button type="button" class="wl-round-btn" data-round="1">R2 (1:9)</button>
+            <button type="button" class="wl-round-btn" data-round="2">R3 (2:13)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3B: Interactive Tunable-Physics Elastic Pendulum Lab (Mid-Tether Poke + Tether & Bob Sliders + Real RTX Streams) -->
+      <div class="wl-lab-card" id="wlLabCard" data-mode="sim">
+        <div class="wl-lab-head">
+          <div>
+            <span class="wl-flow-eyebrow" data-i18n="weavelab.labEyebrow">Interactive Physical Experiment · Tunable θ</span>
+            <h3 data-i18n="weavelab.labTitle">Mid-Tether Poke &amp; Configurable Pendulum Parameters</h3>
+          </div>
+          <div class="wl-mode-switch" role="tablist" aria-label="Pendulum viewport mode">
+            <button type="button" class="wl-mode-btn active" data-mode="sim" role="tab" aria-selected="true" data-i18n="weavelab.modeSim">Live Parameter Lab</button>
+            <button type="button" class="wl-mode-btn" data-mode="rtx" role="tab" aria-selected="false" data-i18n="weavelab.modeRtx">Real Isaac Sim Streams</button>
+          </div>
+        </div>
+
+        <div class="wl-lab-grid">
+          <!-- Left: Interactive Viewport + Action Triggers + 4 Physical Parameter Sliders -->
+          <div class="wl-lab-left">
+            <div class="wl-stage-box" id="wlStreamWrap">
+              <canvas id="wlPendCanvas" width="760" height="428" aria-label="Interactive elastic tether and brass bob simulator"></canvas>
+              <video id="wlPendVideo" class="wl-pend-video" src="assets/videos/wl_pendulum_tether_poke.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
+
+              <div class="wl-stage-top">
+                <span class="wl-stage-badge"><span class="live-dot"></span><span id="wlStreamBadge">Mid-Tether Pluck · Live XPBD Tether</span></span>
+                <span class="wl-stage-time" id="wlStreamTime">θ = (120 N/m, 165 g)</span>
+              </div>
+
+              <div class="wl-stage-hint" id="wlStageHint" data-i18n="weavelab.simHint">
+                Drag directly on the elastic tether or brass bob — or trigger an OP3 poke below
+              </div>
+
+              <!-- Scrub bar shown only in Real Isaac Sim RTX Stream mode -->
+              <div class="wl-rtx-bar" id="wlRtxBar" hidden>
+                <button type="button" class="wl-play-btn" id="wlPlayBtn" aria-label="Pause or play stream"></button>
+                <div class="wl-scrub-track"><div class="wl-scrub-fill" id="wlScrubFill"></div></div>
+                <span class="wl-scrub-hint" data-i18n="weavelab.scrubHint">Drag to scrub</span>
+              </div>
+            </div>
+
+            <!-- Action Trigger Bar (Mid-Tether Pluck, Bob Poke, Vertical Stretch, Reset) -->
+            <div class="wl-action-row">
+              <button type="button" class="wl-act-btn active" data-action="tether_poke">
+                <span class="wl-act-dot wl-dot-cyan"></span>
+                <span data-i18n="weavelab.actTether">Pluck Mid-Tether</span>
+              </button>
+              <button type="button" class="wl-act-btn" data-action="bob_poke">
+                <span class="wl-act-dot wl-dot-sky"></span>
+                <span data-i18n="weavelab.actBob">Poke Brass Bob</span>
+              </button>
+              <button type="button" class="wl-act-btn" data-action="vert_stretch">
+                <span class="wl-act-dot wl-dot-amber"></span>
+                <span data-i18n="weavelab.actStretch">Vertical Stretch</span>
+              </button>
+              <button type="button" class="wl-act-reset" id="wlResetSimBtn" data-i18n="weavelab.actReset">Reset</button>
+            </div>
+
+            <!-- 4 Configurable Asset Parameters θ (Tether Stiffness, Damping, Length & Bob Mass) -->
+            <div class="wl-params-box">
+              <div class="wl-params-head">
+                <span data-i18n="weavelab.paramsHead">Configurable Physical Parameters θ (AssetWeave Parametric Spec)</span>
+                <span class="wl-params-tag" id="wlShiftTag" data-i18n="weavelab.paramsNominal">Nominal Calibration</span>
+              </div>
+              <div class="wl-sliders-grid">
+                <label class="wl-slider-item">
+                  <div class="wl-slider-top">
+                    <span data-i18n="weavelab.paramK">Tether Stiffness k</span>
+                    <strong id="wlValK">120 N/m</strong>
+                  </div>
+                  <input type="range" id="wlSliderK" min="40" max="260" step="5" value="120" />
+                </label>
+                <label class="wl-slider-item">
+                  <div class="wl-slider-top">
+                    <span data-i18n="weavelab.paramC">Tether Damping c</span>
+                    <strong id="wlValC">0.24 N·s/m</strong>
+                  </div>
+                  <input type="range" id="wlSliderC" min="0.08" max="0.85" step="0.02" value="0.24" />
+                </label>
+                <label class="wl-slider-item">
+                  <div class="wl-slider-top">
+                    <span data-i18n="weavelab.paramL">Tether Length L</span>
+                    <strong id="wlValL">0.28 m</strong>
+                  </div>
+                  <input type="range" id="wlSliderL" min="0.18" max="0.38" step="0.01" value="0.28" />
+                </label>
+                <label class="wl-slider-item">
+                  <div class="wl-slider-top">
+                    <span data-i18n="weavelab.paramM">Bob Mass m</span>
+                    <strong id="wlValM">165 g</strong>
+                  </div>
+                  <input type="range" id="wlSliderM" min="60" max="360" step="5" value="165" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live EWM (with θ) vs. TL (no θ) Forecast + OP3 10×8 Tactile Readout -->
+          <div class="wl-lab-right">
+            <div class="wl-panel-light">
+              <div class="wl-panel-head">
+                <strong id="wlCalibTitle" data-i18n="weavelab.calibTitle">EWM (with θ) vs. TL (no θ) Response</strong>
+                <span class="wl-gap-chip" id="wlGapPill">Gap Gₜ · 2.4 mm</span>
+              </div>
+              <canvas id="wlCalibCanvas" width="380" height="178"></canvas>
+              <div class="wl-mini-stats">
+                <div class="wl-mini-stat">
+                  <span data-i18n="weavelab.statEwm">EWM Error</span>
+                  <strong class="txt-sky" id="wlStatEwm">0.98 mm</strong>
+                </div>
+                <div class="wl-mini-stat">
+                  <span data-i18n="weavelab.statTl">TL Error</span>
+                  <strong class="txt-amber" id="wlStatTl">2.40 mm</strong>
+                </div>
+                <div class="wl-mini-stat">
+                  <span data-i18n="weavelab.statRoute">Routed Channel</span>
+                  <strong class="txt-emerald" id="wlStatRoute">Teaching</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="wl-panel-light">
+              <div class="wl-panel-head">
+                <strong data-i18n="weavelab.tacTitle">OP3 3-Axis Tactile (Fn · Fu · Fv)</strong>
+                <strong class="wl-force-chip" id="wlTacForce">Fn 0.00 N · |Ft| 0.00 N</strong>
+              </div>
+              <canvas id="wlTacCanvas" width="380" height="156"></canvas>
+              <div class="wl-mini-stats wl-mini-stats-2">
+                <div class="wl-mini-stat">
+                  <span data-i18n="weavelab.statTension">Tether Tension</span>
+                  <strong id="wlStatTension">1.62 N</strong>
+                </div>
+                <div class="wl-mini-stat">
+                  <span data-i18n="weavelab.statSag">Static / Peak Sag</span>
+                  <strong id="wlStatSag">13.5 mm</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3B: Concise WeaveLab Experimental Results (Paper Sec. IV-C & Table II) -->
+      <div class="wl-results-grid">
+        <!-- Result Card 1: Vault Door Opening (Table II) -->
+        <article class="wl-res-card">
+          <div class="wl-res-head">
+            <span class="wl-res-kicker" data-i18n="weavelab.res1.kicker">Experiment 01 · Contact-Rich Policy &amp; World Model</span>
+            <h3 data-i18n="weavelab.res1.title">Vault Door Opening (Equal-Budget Evaluation)</h3>
+            <p data-i18n="weavelab.res1.desc">
+              Under a matched 50-trial budget, WeaveLab concentrates rollouts on contact-critical lock &amp; slip regimes—leading in IID/OOD success and cutting world-model counterfactual error by over 55%.
+            </p>
+          </div>
+
+          <div class="wl-bars" aria-label="50-Trial Vault Door Opening Success Rate">
+            <div class="wl-bar-row wl-bar-winner">
+              <div class="wl-bar-meta"><strong>WeaveLab</strong><span>13/20 (65%) · OOD 6/8</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill" style="width:65%"></div></div>
+            </div>
+            <div class="wl-bar-row">
+              <div class="wl-bar-meta"><span>Random</span><span>8/20 (40%)</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill wl-bar-muted" style="width:40%"></div></div>
+            </div>
+            <div class="wl-bar-row">
+              <div class="wl-bar-meta"><span>No-FB</span><span>2/20 (10%)</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill wl-bar-muted" style="width:10%"></div></div>
+            </div>
+            <div class="wl-bar-row">
+              <div class="wl-bar-meta"><span>Clean IL</span><span>1/20 (5%)</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill wl-bar-muted" style="width:5%"></div></div>
+            </div>
+          </div>
+
+          <div class="wl-kpi-row">
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">10.10° &rarr; 8.93°</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res1.kpi1">WM CF Error (vs. 23.4° / 22.3° Random)</span>
+            </div>
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">0 / 1.00</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res1.kpi2">Torque Violations / Slip F1</span>
+            </div>
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">6/14 vs. 0/14</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res1.kpi3">Slip-Recovery Unlocks (100 Trials)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Result Card 2: Elastic-Tether Pendulum (Rounds 1–3 Dynamics Prediction) -->
+        <article class="wl-res-card">
+          <div class="wl-res-head">
+            <span class="wl-res-kicker wl-kicker-sky" data-i18n="weavelab.res2.kicker">Experiment 02 · Adaptive Dynamics Prediction</span>
+            <h3 data-i18n="weavelab.res2.title">Elastic-Tether Pendulum (Rounds 1–3)</h3>
+            <p data-i18n="weavelab.res2.desc">
+              Starting from 15 shared trajectories across 10 / 10 / 15 rollout rounds, WeaveLab adapts its teaching-to-exploration split (2:8 → 1:9 → 2:13) and shifts exploration from lateral pokes to mid-tether stretch.
+            </p>
+          </div>
+
+          <div class="wl-bars" aria-label="Round-1 Target Learner 3D Forecast Error (Lower is Better)">
+            <div class="wl-bar-row wl-bar-winner">
+              <div class="wl-bar-meta"><strong data-i18n="weavelab.res2.row1">WeaveLab · Round 1 TL Error</strong><span>1.386 mm &#8595;</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill wl-bar-sky" style="width:74%"></div></div>
+            </div>
+            <div class="wl-bar-row">
+              <div class="wl-bar-meta"><span data-i18n="weavelab.res2.row2">Random / Coverage · Round 1 TL Error</span><span>&gt; 1.60 mm</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill wl-bar-muted" style="width:92%"></div></div>
+            </div>
+            <div class="wl-bar-row wl-bar-winner">
+              <div class="wl-bar-meta"><strong data-i18n="weavelab.res2.row3">WeaveLab · Round 3 Converged TL Error</strong><span>0.977 mm &#8595;</span></div>
+              <div class="wl-bar-track"><div class="wl-bar-fill" style="width:52%"></div></div>
+            </div>
+          </div>
+
+          <div class="wl-kpi-row">
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">2:8 &rarr; 1:9 &rarr; 2:13</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res2.kpi1">Adaptive Teaching : Exploration Split</span>
+            </div>
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">2.72 &rarr; 0.98 mm</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res2.kpi2">EWM Lateral-Poke Error Drop</span>
+            </div>
+            <div class="wl-kpi">
+              <span class="wl-kpi-val">0.977 mm</span>
+              <span class="wl-kpi-lbl" data-i18n="weavelab.res2.kpi3">Final R3 TL Error (vs. 0.989 / 0.992)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Academic Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span data-i18n="footer.meta">AssetWeave · Huazhong University of Science and Technology &amp; Geely</span>
+        <div class="footer-links">
+          <a href="https://arxiv.org/abs/2612.16464" target="_blank" rel="noopener noreferrer">arXiv:2612.16464</a>
+          <span>&middot;</span>
+          <a href="https://github.com/Drgon-li/AssetWeave" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span>&middot;</span>
+          <a href="https://drgon-li.github.io/TacForge/" target="_blank" rel="noopener noreferrer">TacForge</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal (Supports Images & Video Clips) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded media view">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close expanded view">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" controls autoplay loop muted playsinline hidden></video>
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/real_tactile_data.js"></script>
+  <script src="js/interactive_showcase.js"></script>
+  <script src="js/weavelab_stage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
