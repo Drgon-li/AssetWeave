@@ -1440,7 +1440,7 @@
         cCtx.fillRect(lx, 11, 10, 3);
         cCtx.fillStyle = "#334155";
         cCtx.fillText(txt, lx + 14, 12.5);
-        lx += txt.length * 6.4 + 26;
+        lx += cCtx.measureText(txt).width + 26;
       }
 
       // Bottom axis caption

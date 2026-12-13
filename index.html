@@ -503,9 +503,32 @@
             <span class="wl-flow-eyebrow" data-i18n="weavelab.labEyebrow">Interactive Physical Experiment · Tunable θ</span>
             <h3 data-i18n="weavelab.labTitle">Mid-Tether Poke &amp; Configurable Pendulum Parameters</h3>
           </div>
-          <div class="wl-mode-switch" role="tablist" aria-label="Pendulum viewport mode">
-            <button type="button" class="wl-mode-btn active" data-mode="sim" role="tab" aria-selected="true" data-i18n="weavelab.modeSim">Live Parameter Lab</button>
-            <button type="button" class="wl-mode-btn" data-mode="rtx" role="tab" aria-selected="false" data-i18n="weavelab.modeRtx">Real Isaac Sim Streams</button>
+          <div class="wl-mode-switch-wrap">
+            <span class="wl-mode-kicker" data-i18n="weavelab.modeKicker">Switch View Mode</span>
+            <div class="wl-mode-switch" role="tablist" aria-label="Pendulum viewport mode">
+              <button type="button" class="wl-mode-btn active" data-mode="sim" role="tab" aria-selected="true">
+                <svg class="wl-mode-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                  <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                  <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <span class="wl-mode-text">
+                  <span class="wl-mode-title" data-i18n="weavelab.modeSim">Live Parameter Lab</span>
+                  <span class="wl-mode-sub" data-i18n="weavelab.modeSimSub">Tunable θ · Interactive</span>
+                </span>
+              </button>
+              <button type="button" class="wl-mode-btn" data-mode="rtx" role="tab" aria-selected="false">
+                <svg class="wl-mode-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span class="wl-mode-text">
+                  <span class="wl-mode-title" data-i18n="weavelab.modeRtx">Real Isaac Sim Streams</span>
+                  <span class="wl-mode-sub" data-i18n="weavelab.modeRtxSub">Paper Eval · Real RTX</span>
+                </span>
+                <span class="wl-mode-pill" data-i18n="weavelab.modeRtxTag">REAL</span>
+              </button>
+            </div>
           </div>
         </div>
 
